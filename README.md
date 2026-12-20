@@ -133,7 +133,7 @@ Swing tables, signal path and pitch engine are documented in the manual, chapter
 
 ## Verification status
 
-All functions were tested in emulation. Not yet confirmed on hardware: digital input over long sessions, CPU load with many voices and effects, reload of Q-Link, track effect and master effect data from `.ALL` files. Keep copies of important projects.
+Development testing was done mainly in emulation. Not yet confirmed on hardware: digital input over long sessions, CPU load with many voices and effects. Not yet tested with a complete save and reload: Q-Link, track effect and master effect data in `.ALL` files. Keep copies of important projects.
 
 ## Repository
 

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA2500 Operator's Manual</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<section class="title">
+  <div class="line">MUSIC PRODUCTION CENTER</div><div class="rule"></div>
+  <div class="model">LA2500</div>
+  <div class="ver">OS Version 2.0 &middot; for the Akai MPC2500</div>
+  <div class="book">Operator&rsquo;s Manual</div>
+</section>
+<section class="toc page-break"><h2>Contents</h2>@@TOC@@</section>
+
+<h1 class="chapter" id="c1"><small>Chapter 1</small>Introduction</h1>
+<p>LA2500 is an alternative operating system for the Akai MPC2500. It replaces the factory OS in flash memory and adds a second file, <span class="lcd">LA.BIN</span>, which is read from the CompactFlash card at power-on. This manual describes LA2500 v2.0. Functions that are identical to the factory OS are covered briefly; the factory manual remains valid for them.</p>
+<div class="note warn"><strong>Disclaimer.</strong> LA2500 is third-party software. It is not made, tested, approved or supported by Akai Professional, and installing it may affect warranty or service entitlement. It is supplied as is, without warranty of any kind, express or implied. Writing flash memory always carries a risk: a power failure, a defective card or a hardware fault during the write can leave the unit without a working OS. The recovery procedure in Chapter 2 relies on an intact boot block and a working card slot; it cannot repair a hardware fault. You install and use LA2500 entirely at your own risk. The authors accept no liability for damage to equipment, loss of data or any other loss. If you do not accept these terms, do not install it.</div>
+<h2>Design decision: a modified OS</h2>
+<p>LA2500 is built on the factory OS 1.24 image instead of being written from scratch. The reasons are stability and a lower risk of an unusable unit: hardware access, timing and file handling remain in code that has been in use since 2008, and the factory recovery path stays intact.</p>
+<table>
+<tr><th>Item</th><th>New OS from scratch</th><th>LA2500: modified OS 1.24</th></tr>
+<tr><td>Boot block</td><td>Would need its own start-up path</td><td>Not changed. The first 64 KB of the file are byte-identical to the factory file, and neither updater writes that area</td></tr>
+<tr><td>Flash, CF card, USB, MIDI, converters, panel</td><td>New drivers, no field history</td><td>Factory drivers</td></tr>
+<tr><td>Sequencer core and file formats</td><td>New code, conversion needed</td><td>Factory code; factory file types load and save</td></tr>
+<tr><td>Recovery</td><td>Depends on the new code</td><td>Factory boot updater, works without a functioning OS</td></tr>
+<tr><td>Return to factory OS</td><td>Depends on the new code</td><td>Standard OS update with the factory file</td></tr>
+</table>
+<p>The added code is attached at specific addresses. The build procedure compares the original bytes at each address before replacing them and stops on any difference. The OS occupies only the standard OS area of flash memory.</p>
+<p>This lowers the probability of a failed unit. It does not remove it; the disclaimer applies without exception.</p>
+<h2>File structure</h2>
+<table>
+<tr><th>File</th><th class="n">Size (bytes)</th><th>Location</th><th>Contents</th></tr>
+<tr><td><span class="lcd">MPC2500.BIN</span></td><td class="n">794,932</td><td>Flash memory (installed once)</td><td>OS, Main page, swing, filter, pitch engine</td></tr>
+<tr><td><span class="lcd">LA.BIN</span></td><td class="n">304,128</td><td>Root of the CF card, at every power-on</td><td>Remaining pages, editors, effects</td></tr>
+</table>
+<p>Two files are necessary because the OS area has 122,556 bytes free and the added code needs more. The two files of one release belong together; <span class="lcd">LA.BIN</span> of another version is ignored. Without a matching <span class="lcd">LA.BIN</span> the unit starts and works, but most LA2500 pages are replaced by the factory pages and no message is shown.</p>
+<h2>Verification status</h2>
+<p>All functions were tested in emulation against the release build. The following are not yet confirmed on hardware; treat them accordingly:</p>
+<ul>
+<li>Digital input during long Input Thru and recording sessions.</li>
+<li>CPU load with many simultaneous voices, live effects and looped sounds.</li>
+<li>Saving and reloading Effects Mixer track assignments, Q-Link assignments and master effects in an <span class="lcd">.ALL</span> file on a card.</li>
+<li>Time and level calibration of envelopes and effects against measured audio from the outputs.</li>
+</ul>
+<p>Keep independent copies of important projects.</p>
+
+<h1 class="chapter" id="c2"><small>Chapter 2</small>Installation, Backup and Recovery</h1>
+<h2>Requirements</h2>
+<ul>
+<li>Akai MPC2500, stock or expanded memory.</li>
+<li>Factory OS 1.24 file <span class="lcd">MPC2500.BIN</span> (784,916 bytes) from Akai Professional. LA2500 does not include it.</li>
+<li><span class="lcd">LA2500-OS-Patcher.html</span> and a current web browser.</li>
+<li>Two CompactFlash cards and a card reader.</li>
+</ul>
+<h2>Card formats</h2>
+<table>
+<tr><th>Function</th><th>FAT16 (up to 2 GB)</th><th>FAT32</th></tr>
+<tr><td>Boot updater (<span class="key">WINDOW</span> held at power-on)</td><td>Yes</td><td>No: <span class="lcd">Wrong card !!</span></td></tr>
+<tr><td>OS update from the Load page</td><td>Yes</td><td>Yes</td></tr>
+</table>
+<p>The boot updater is the recovery path. The recovery card must therefore be FAT16, 2 GB or less.</p>
+<h2>File names</h2>
+<div class="note warn"><strong>Do not rename the .BIN files.</strong> Both updaters accept only the name <span class="lcd">MPC2500.BIN</span>. A file with another name is ignored: the boot updater reports <span class="lcd">OS file not found !!</span> and the Load page does nothing. The add-on must be named <span class="lcd">LA.BIN</span>. Browsers may save a second copy as <span class="lcd">MPC2500 (1).BIN</span>; restore the exact name before copying it.</div>
+<p>The factory file and the LA2500 file have the same name. Store them in separate folders and identify them by size: factory 784,916 bytes, LA2500 794,932 bytes.</p>
+<h2>Step 1: Back up</h2>
+<ol>
+<li>Save every sequence, song, program and sample in memory to a card. The update erases RAM.</li>
+<li>Copy the complete contents of your cards to a computer.</li>
+<li>If you use the internal flash memory for sounds, copy those files to a card as well. The update does not write that area, but a copy costs nothing.</li>
+<li>Note the settings under <span class="key">MODE</span> + Pad 10 and Pad 9.</li>
+</ol>
+<h2>Step 2: Make the recovery card</h2>
+<ol>
+<li>Format a CF card of 2 GB or less as FAT16 (in the unit or on a computer).</li>
+<li>Copy the <strong>factory</strong> <span class="lcd">MPC2500.BIN</span> to its root, not into a folder. Put nothing else on the card.</li>
+<li>Label it and keep it with the unit.</li>
+<li>Test it now, while the unit is working: insert the card, hold <span class="key">WINDOW</span> and switch on. The screen must show <span class="lcd">MPC2500 OS UPDATE</span> and <span class="lcd">File:MPC2500.BIN</span>. Switch off without pressing <span class="lcd">DO IT</span>.</li>
+</ol>
+{{shot:boot_update|Boot updater with a valid recovery card}}
+<p>Do not continue with the installation if this screen does not appear.</p>
+<h2>Step 3: Make the LA2500 files</h2>
+<ol>
+<li>Open <span class="lcd">LA2500-OS-Patcher.html</span> in a browser. Processing is local; nothing is uploaded.</li>
+<li>Drop the factory <span class="lcd">MPC2500.BIN</span> on the page. Only the unmodified OS 1.24 file is accepted.</li>
+<li>Save both output files. The page has verified both against the release checksums.</li>
+</ol>
+<h2>Step 4: Install</h2>
+<ol>
+<li>Copy the new <span class="lcd">MPC2500.BIN</span> and <span class="lcd">LA.BIN</span> to the root of the working card.</li>
+<li>Connect the unit to a stable mains supply. Switch on with the working card inserted.</li>
+<li>Press <span class="key">MODE</span> + Pad 2 (LOAD). Turn the DATA wheel until <span class="lcd">File:</span> shows <span class="lcd">MPC2500</span>, size 776KB.</li>
+<li>Press <span class="key">F6</span> (<span class="lcd">DO IT</span>), then <span class="key">F5</span> (<span class="lcd">DO IT</span>) to confirm.</li>
+<li>Do not switch off until <span class="lcd">Completed</span> appears. Then switch the unit off and on.</li>
+</ol>
+{{shot:os_select|OS file selected on the factory Load page}}
+{{shot:os_update|Confirmation}}
+{{shot:os_done|Flash write completed}}
+<p>Alternative: with both files on a FAT16 card, hold <span class="key">WINDOW</span> at power-on and press <span class="key">F6</span>.</p>
+<h2>Step 5: Check</h2>
+<ol>
+<li>The start screen shows <span class="lcd">Version 2.0 (12/18/26 02:20)</span>.</li>
+<li>Press <span class="key">MODE</span> + Pad 1. The <span class="lcd">Q-Link Assign</span> page confirms that <span class="lcd">LA.BIN</span> was loaded.</li>
+</ol>
+{{shot:title|Start screen}}
+<h2>Return to the factory OS</h2>
+<p>Insert the recovery card. Use the Load page as in Step 4, or hold <span class="key">WINDOW</span> at power-on and press <span class="key">F6</span>. The result is the factory OS without residue in the OS area.</p>
+<h2>Recovery</h2>
+<table>
+<tr><th>Condition</th><th>Cause</th><th>Action</th></tr>
+<tr><td>OS does not start or stops during start-up</td><td>Faulty OS or card contents</td><td>Switch on without a card. If it still fails: recovery card, <span class="key">WINDOW</span> + power-on, <span class="key">F6</span></td></tr>
+<tr><td><span class="lcd">MPC2500 OS UPDATE</span> appears without a key held</td><td>Interrupted flash write; the boot block found an invalid OS checksum</td><td>Insert the recovery card, switch off and on, <span class="key">F6</span></td></tr>
+<tr><td><span class="lcd">Wrong card !!</span></td><td>Card is not FAT16</td><td>Use a FAT16 card of 2 GB or less</td></tr>
+<tr><td><span class="lcd">OS file not found !!</span></td><td>File renamed, or in a folder</td><td>Put <span class="lcd">MPC2500.BIN</span> in the root with its exact name</td></tr>
+<tr><td>Factory pages appear instead of LA2500 pages</td><td><span class="lcd">LA.BIN</span> missing, renamed or from another version</td><td>Copy the matching <span class="lcd">LA.BIN</span> to the card root; switch off and on</td></tr>
+<tr><td>No display at all, with recovery card and <span class="key">WINDOW</span></td><td>Hardware fault or damaged boot block</td><td>Service required. Not recoverable with this procedure</td></tr>
+</table>
+
+<h1 class="chapter" id="c3"><small>Chapter 3</small>Basic Operation</h1>
+<h2>Main page</h2>
+{{shot:playing|Main page during playback}}
+<table>
+<tr><th>Field</th><th>Function</th></tr>
+<tr><td><span class="lcd">Seq</span>, <span class="lcd">Sig</span>, <span class="lcd">Bars</span>, <span class="lcd">Loop</span></td><td>Sequence number and name, time signature, length, loop</td></tr>
+<tr><td><span class="lcd">BPM</span></td><td>Tempo. <span class="key">LEFT</span>/<span class="key">RIGHT</span> select a digit, DATA steps that digit. The number keys enter the whole tempo including the tenth: 1 2 0 0 <span class="key">ENTER</span> = 120.0</td></tr>
+<tr><td><span class="lcd">Trk</span>, <span class="lcd">Type</span>, <span class="lcd">On</span></td><td>Track number and name; DRUM or MIDI; track on or off</td></tr>
+<tr><td><span class="lcd">Chn</span>, <span class="lcd">Pgm</span>, <span class="lcd">Vel%</span></td><td>MIDI output channel, program, velocity percentage</td></tr>
+<tr><td><span class="lcd">Now</span></td><td>Position: bar, beat, tick (96 ticks per quarter note)</td></tr>
+</table>
+<p>Function keys: <span class="key">F1</span> Timing Correct, <span class="key">F2</span> Click, <span class="key">F3</span>/<span class="key">F4</span> previous/next track, <span class="key">F5</span> Mute, <span class="key">F6</span> Solo.</p>
+<h2>Mode pads</h2>
+<p>Press <span class="key">MODE</span>, then a pad. A number key after <span class="key">MODE</span> has the same function as the pad of that number.</p>
+<table>
+<tr><th class="n">Pad</th><th>Page</th><th class="n">Pad</th><th>Page</th></tr>
+<tr><td class="n">1</td><td>Q-Link Assign</td><td class="n">9</td><td>MIDI</td></tr>
+<tr><td class="n">2</td><td>Load</td><td class="n">10, 11</td><td>Global, Pad, Other, Settings</td></tr>
+<tr><td class="n">3</td><td>Save</td><td class="n">12</td><td>Effects</td></tr>
+<tr><td class="n">5</td><td>Record (Sample New Sound)</td><td class="n">13</td><td>Sequence edit</td></tr>
+<tr><td class="n">6</td><td>Trim</td><td class="n">14</td><td>Step Edit</td></tr>
+<tr><td class="n">7</td><td>Program</td><td class="n">15</td><td>Grid Edit</td></tr>
+<tr><td class="n">8</td><td>Mixer</td><td class="n">16</td><td>Song Mode</td></tr>
+</table>
+<h2>Entering values</h2>
+<ul>
+<li>The DATA wheel and <span class="key">&minus;</span>/<span class="key">+</span> step the field at the cursor.</li>
+<li>Number fields on all pages accept the number keys. Typed digits are shown inverted; <span class="key">ENTER</span> commits. Values outside the range are limited.</li>
+<li>Time fields have the form <span class="lcd">000.000.00</span> with three cursor parts.</li>
+<li>The transport keys operate from every page.</li>
+</ul>
+<h2>Click</h2>
+{{shot:click|Click/Metronome, Main F2}}
+<p>Count-in (OFF, REC ONLY, REC+PLAY), rate (1/4 to 1/32 triplet), click in play and click in record.</p>
+
+<h1 class="chapter" id="c4"><small>Chapter 4</small>Sequencer</h1>
+<h2>Recording</h2>
+<ol>
+<li>Select an empty sequence. A new sequence has 2 bars, 4/4.</li>
+<li>Hold <span class="key">REC</span> and press <span class="key">PLAY START</span>. The count-in follows the Click page.</li>
+<li>Play the pads. Notes are corrected to the active note value and swing as they are recorded.</li>
+<li><span class="key">OVER DUB</span> + <span class="key">PLAY</span> adds to existing notes; <span class="key">REC</span> + <span class="key">PLAY</span> replaces them.</li>
+</ol>
+<h2>Sequence Length</h2>
+{{shot:seq_length|Sequence Length: WINDOW on the Copy Events page}}
+<p>Sets the number of bars. When the sequence grows, <span class="lcd">Duplicate events?</span> copies bars 1 onward over the new bars on every track as often as they fit. Example: 4 bars to 12, bars 1&ndash;4 are copied to 5&ndash;8 and 9&ndash;12.</p>
+<h2>Track Mute</h2>
+{{shot:track_mute|Track Mute}}
+<p>The key <span class="key">TRACK MUTE</span> opens the 64 tracks in four banks of 16. <span class="key">F3</span> selects the type: track mute, track solo, pad mute, pad solo. The response is set by <span class="lcd">Mute</span> on the Other page: NORMAL, IMMEDIATE, IMMEDIATE (LONG).</p>
+<h2>Song Mode</h2>
+{{shot:song|Song Mode}}
+<p>Each pad enters a step: Pad 1 = sequence 1. Each step has a sequence and a number of repeats. <span class="lcd">Conv2Seq</span> writes the song to one sequence.</p>
+
+<h1 class="chapter" id="c5"><small>Chapter 5</small>Timing Correct and Swing</h1>
+{{shot:swing|Timing Correct: 1/16, swing 66 %}}
+<h2>Resolution</h2>
+<p>The sequencer resolves 96 ticks per quarter note. At tempo <i>T</i> one tick lasts 625 / <i>T</i> ms: 5.21 ms at 120 BPM, 6.94 ms at 90 BPM.</p>
+<table>
+<tr><th>Note value</th><th class="n">Grid (ticks)</th><th>Swing</th><th>Note value</th><th class="n">Grid (ticks)</th><th>Swing</th></tr>
+<tr><td>1/8</td><td class="n">48</td><td>Yes</td><td>1/8 triplet</td><td class="n">32</td><td>No</td></tr>
+<tr><td>1/16</td><td class="n">24</td><td>Yes</td><td>1/16 triplet</td><td class="n">16</td><td>No</td></tr>
+<tr><td>1/32</td><td class="n">12</td><td>Yes</td><td>1/32 triplet</td><td class="n">8</td><td>No</td></tr>
+</table>
+<h2>Definition of the swing percentage</h2>
+<p>Swing delays every second step of the grid. The percentage states the position of the second step within a pair: at 50 % the pair is divided equally, at 66 % the second step falls at about two thirds (triplet feel), at 75 % at three quarters. The first step of each pair is never moved.</p>
+<p>With grid <i>g</i> in ticks and setting <i>s</i>, the exact delay is (<i>s</i> &minus; 50) &times; <i>g</i> / 50 ticks. The sequencer stores whole ticks, so this value must be rounded. The rounding rule is the audible difference between the swing types.</p>
+<h2>Swing types</h2>
+<p><span class="lcd">Swing type</span> is on the Other page (<span class="key">MODE</span> + Pad 10, <span class="key">F5</span>). The type in use is shown on the Timing Correct page.</p>
+<table>
+<tr><th>Type</th><th>Delay in ticks (integer division)</th><th>Property</th></tr>
+<tr><td><span class="lcd">MPC3000</span></td><td>((s &minus; 50) &times; g + 25) / 50</td><td>Rounds to the nearest tick; default. Uses swing-aware step selection</td></tr>
+<tr><td><span class="lcd">MPC2000</span></td><td>(s &minus; 50) &times; g / 50</td><td>Discards the fraction: never later than the exact value. Rule of the factory OS</td></tr>
+<tr><td><span class="lcd">MPC60</span></td><td>(table[s] &times; g + 12) / 24</td><td>1/16 table, other grids scaled from it</td></tr>
+<tr><td><span class="lcd">SP-1200</span></td><td>2 &times; k &times; g / 24, k = 0&ndash;5</td><td>Six positions: 50, 54, 58, 63, 67, 71. Values between them use the next higher position</td></tr>
+</table>
+<h3>Delay of the second step, 1/16 grid</h3>
+@@SWING16@@
+<h3>Delay of the second step, 1/8 grid</h3>
+@@SWING8@@
+<h2>Step selection</h2>
+<p>Correction first decides which step a note belongs to, then moves it there. With the <span class="lcd">MPC3000</span> type the decision uses the swung position of the steps: the note goes to the step nearest to where swing places it, and a tie goes to the earlier step. The other types select on the even grid and apply the delay afterwards.</p>
+<p>Example, 1/16 at 66 %: steps lie at ticks 0, 32, 48.</p>
+<table>
+<tr><th>Played at tick</th><th class="n">0&ndash;16</th><th class="n">17&ndash;40</th><th class="n">41&ndash;48</th></tr>
+<tr><td>Swung selection</td><td class="n">0</td><td class="n">32</td><td class="n">48</td></tr>
+</table>
+<p>On the even grid the limits would be at ticks 12 and 36. A note played late on a swung step, at tick 38, would move to 48. Swung selection holds it on the swung step.</p>
+<h2>Where the rule applies</h2>
+<ul>
+<li>Recording, and Note Repeat.</li>
+<li><span class="key">STEP &lt;</span> / <span class="key">STEP &gt;</span>: the cursor stops at swung positions.</li>
+<li>Timing Correct, <span class="lcd">Move Existing</span>: recorded notes.</li>
+<li>Grid Edit, TC window: selected notes, with a swing value separate from the global one.</li>
+</ul>
+<h2>Shift timing</h2>
+<p><span class="lcd">Shift timing</span> (EARLIER, LATER) and <span class="lcd">Shift amount</span> in ticks move notes after correction. <span class="key">F3</span> and <span class="key">F4</span> step the amount directly and operate during playback. To process recorded notes, set track, tick range and notes (press pads to select), then <span class="key">F6</span>.</p>
+
+<h1 class="chapter" id="c6"><small>Chapter 6</small>Editing Sequences</h1>
+<h2>Copy Events, Copy Bars, track order</h2>
+{{shot:copy_events|Copy Events}}
+<p><span class="key">MODE</span> + Pad 13. <span class="key">F1</span> copies events by track, tick range and notes; mode REPLACE or MERGE; number of copies. <span class="key">F2</span> copies bars between sequences. <span class="key">F3</span> changes the track order.</p>
+<h2>Step Edit</h2>
+{{shot:step_edit|Step Edit}}
+<p>Event list with pad and note (<span class="lcd">P</span>), tune offset (<span class="lcd">T</span>), duration (<span class="lcd">D</span>) and velocity (<span class="lcd">V</span>). <span class="lcd">View</span> limits the list to one event type.</p>
+<h2>Grid Edit</h2>
+{{shot:grid_edit|Grid Edit: four pads, two bars}}
+<p>Graphic editor for the active track: four pad rows, two bars, steps of the Timing Correct note value. A filled diamond is a loud note, an open diamond a soft one.</p>
+<table>
+<tr><th>Control</th><th>Function</th></tr>
+<tr><td><span class="key">LEFT</span>/<span class="key">RIGHT</span>, DATA</td><td>Step. The cursor also stops at notes between the steps</td></tr>
+<tr><td><span class="key">UP</span>/<span class="key">DOWN</span></td><td>Pad row. <span class="key">UP</span> from the top row reaches the fields</td></tr>
+<tr><td>Pad, <span class="key">PAD BANK</span></td><td>Selects the pads shown. With <span class="key">REC</span> or <span class="key">OVER DUB</span> on and the sequencer stopped, a pad inserts its note and advances the cursor</td></tr>
+<tr><td><span class="key">F1</span> TC</td><td>Shift timing, amount and swing for the selected notes</td></tr>
+<tr><td><span class="key">F2</span> Hold</td><td>While held, a note is placed at each step the cursor reaches</td></tr>
+<tr><td><span class="key">F3</span>, <span class="key">F4</span></td><td>Solo, mute for the pad. With <span class="key">SHIFT</span>: previous, next page</td></tr>
+<tr><td><span class="key">F5</span>, <span class="key">F6</span></td><td>Delete, insert at velocity <span class="lcd">Vel</span></td></tr>
+</table>
+
+<h1 class="chapter" id="c7"><small>Chapter 7</small>Pads, 16 Levels and Q-Link</h1>
+<h2>16 Levels</h2>
+{{shot:levels|Assign 16 Levels}}
+<p>Distributes one pad over 16 pads. VELOCITY: 16 velocity steps. TUNE: 16 chromatic steps; <span class="lcd">Center pad</span> plays the original pitch. With <span class="lcd">MIDI in</span> on, a MIDI keyboard plays the note; in TUNE, middle C corresponds to the center pad.</p>
+<h2>Q-Link Assign</h2>
+{{shot:qlink|Q-Link Assign}}
+<p>Each slider (Q1, Q2) and knob (Q3, Q4) can be assigned to a pad of a program or to a whole track.</p>
+<ul>
+<li>Parameters: cutoff and resonance of filters 1 and 2, pitch, level, pan, FX1 amount, FX2 amount.</li>
+<li>The assignment is active only while the <span class="key">AFTER</span> key of that control is on, from its first movement.</li>
+<li>The program data is not changed. With <span class="key">AFTER</span> off, the pad plays as programmed.</li>
+<li>With <span class="key">AFTER</span> off, the control edits the current page: the field at the cursor, pad level and tune on the Program page, the start and end points on the Trim page.</li>
+</ul>
+
+<h1 class="chapter" id="c8"><small>Chapter 8</small>Sampling</h1>
+{{shot:record|Sample New Sound, MODE + Pad 5}}
+<table>
+<tr><th>Field</th><th>Range</th><th>Default</th></tr>
+<tr><td>Input</td><td>ANALOG, DIGITAL, MAIN OUT</td><td>ANALOG</td></tr>
+<tr><td>Mode</td><td>MONO L, MONO R, STEREO</td><td>STEREO</td></tr>
+<tr><td>Rate</td><td>7.00&ndash;44.10 kHz</td><td>29.76 kHz</td></tr>
+<tr><td>Bits</td><td>4, 8, 12, 16</td><td>12</td></tr>
+<tr><td>Pitch</td><td>0 to +24 semitones</td><td>+0</td></tr>
+<tr><td>Normalize, Anti-Aliasing (<span class="key">WINDOW</span>)</td><td>YES, NO</td><td>YES, YES</td></tr>
+</table>
+{{shot:rec_options|Recording Options and time left, 128 MB}}
+<h2>Signal path</h2>
+<p>The converters run at 44.1 kHz, 16 bits. Rate, bits and pitch are applied by calculation when the take is kept:</p>
+<ol>
+<li><strong>Input effect</strong>, if Input Thru is on and routed to an LA2500 effect on FX1 or FX2.</li>
+<li><strong>Pitch</strong>: the sound is raised before conversion, as when a record is sampled at a higher speed to save memory.</li>
+<li><strong>Low-pass filter and resampling</strong>, one operation: a windowed-sinc interpolator.</li>
+<li><strong>Normalize</strong>: peak raised to full scale, before quantisation, so that all available steps are used.</li>
+<li><strong>Quantisation</strong> to the selected number of bits.</li>
+<li>The tune value of the sound is set so that it plays back at its original pitch.</li>
+</ol>
+<h2>Sampling rate</h2>
+<p>The wheel steps through all 80 rates; <span class="key">&minus;</span>/<span class="key">+</span> select 7.00, 11.02, 22.05, 26.04, 29.76, 40.00 and 44.10 kHz. A rate <i>f</i> can represent frequencies below <i>f</i>/2. Higher components fold back to <i>f</i> &minus; <i>x</i> unless they are removed first.</p>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Cutoff, Anti-Aliasing YES</td><td>0.45 &times; target rate: 13.4 kHz at 29.76 kHz, 11.7 kHz at 26.04 kHz</td></tr>
+<tr><td>Cutoff, Anti-Aliasing NO</td><td>0.45 &times; source rate: components above half the target rate fold back audibly</td></tr>
+<tr><td>Kernel</td><td>Windowed sinc, half-width 4 / fc, 64 phases with interpolation, 16-bit weights</td></tr>
+<tr><td>Direction</td><td>Downward only; a sound is never converted to a higher rate</td></tr>
+</table>
+<h2>Bit depth</h2>
+<p>Samples are rounded to the nearest step and stored in a 16-bit file. No dither is added; the error is therefore correlated with the signal and audible as grain at low levels.</p>
+<table>
+<tr><th class="n">Bits</th><th class="n">Steps</th><th class="n">Theoretical S/N, full-scale sine</th></tr>
+<tr><td class="n">16</td><td class="n">65,536</td><td class="n">98 dB</td></tr>
+<tr><td class="n">12</td><td class="n">4,096</td><td class="n">74 dB</td></tr>
+<tr><td class="n">8</td><td class="n">256</td><td class="n">50 dB</td></tr>
+<tr><td class="n">4</td><td class="n">16</td><td class="n">26 dB</td></tr>
+</table>
+<h2>Memory</h2>
+<p>Samples always occupy 16 bits per value. Reducing bits does not save memory; reducing the rate or raising the pitch does.</p>
+<table>
+<tr><th>Rate</th><th class="n">Mono, kB per second</th><th class="n">Mono, seconds per MB</th></tr>
+<tr><td>44.10 kHz</td><td class="n">86.1</td><td class="n">11.9</td></tr>
+<tr><td>29.76 kHz</td><td class="n">58.1</td><td class="n">17.6</td></tr>
+<tr><td>22.05 kHz</td><td class="n">43.1</td><td class="n">23.8</td></tr>
+<tr><td>11.02 kHz</td><td class="n">21.5</td><td class="n">47.6</td></tr>
+</table>
+<h2>Convert Sample</h2>
+{{shot:converted|Convert Sample: Record page F4}}
+<p>Applies the same process to a sound in memory. Press a pad to select its sound, set rate, bits and pitch, then <span class="key">F6</span>. The result replaces the sound on the pad; the original remains in memory.</p>
+<h2>Audio Track</h2>
+{{shot:audio_track|Audio Track: Record page F3}}
+<p>Records the input in time with the sequence and places the result on a pad, with a note at bar 1, tick 0 of the active track.</p>
+<table>
+<tr><th>Field</th><th>Function</th></tr>
+<tr><td>Count-in</td><td>1 or 2 bars. With the sequence already playing there is no count-in; the take starts at the next loop start</td></tr>
+<tr><td>Rate, Bits</td><td>Separate from the Record page. Default 44.1 kHz, 16 bits</td></tr>
+<tr><td>Pad</td><td>ASK (press a blank pad after the take), NEXT (next blank pad) or a fixed pad</td></tr>
+<tr><td>Length</td><td>SEQ x1, x2, x4: ends automatically. TO STOP: ends with <span class="key">STOP</span> while the sequence continues</td></tr>
+</table>
+<p>A footswitch set to AUD TRK (Global page) starts and ends the take.</p>
+
+<h1 class="chapter" id="c9"><small>Chapter 9</small>Pitch Engine</h1>
+<h2>Principle</h2>
+<p>Each voice reads its sample with a phase accumulator. For every output sample at 44.1 kHz the read position advances by the step <i>r</i> = 2<sup>n/12</sup>, where <i>n</i> is the total transposition in semitones. The step is a fixed-point number; 4096 equals 1.0.</p>
+<table>
+<tr><th class="n">Semitones</th><th class="n">Step</th><th>Effect on the data read</th></tr>
+<tr><td class="n">&minus;24</td><td class="n">0.2500</td><td>Each sample is used four times</td></tr>
+<tr><td class="n">&minus;12</td><td class="n">0.5000</td><td>Each sample is used twice</td></tr>
+<tr><td class="n">&minus;7</td><td class="n">0.6674</td><td>Samples are used once or twice in an irregular pattern</td></tr>
+<tr><td class="n">0</td><td class="n">1.0000</td><td>Output identical to the sample data</td></tr>
+<tr><td class="n">+7</td><td class="n">1.4983</td><td>About one sample in three is skipped</td></tr>
+<tr><td class="n">+12</td><td class="n">2.0000</td><td>Every second sample is skipped</td></tr>
+</table>
+<h2>No interpolation</h2>
+<p>A read position usually lies between two stored samples. The factory OS calculates an intermediate value by linear interpolation. LA2500 does not: it uses the stored sample at the integer position (drop-sample, or zero-order hold).</p>
+<table>
+<tr><th></th><th>Linear interpolation (factory OS)</th><th>Drop-sample (LA2500)</th></tr>
+<tr><td>High frequencies of the sample</td><td>Attenuated by averaging neighbouring samples (sinc<sup>2</sup> response)</td><td>Attenuated less (sinc response)</td></tr>
+<tr><td>Images above half the source rate</td><td>Attenuated strongly</td><td>Attenuated weakly: audible as added brightness and grit</td></tr>
+<tr><td>Transients</td><td>Rounded</td><td>Edges retained</td></tr>
+<tr><td>At step 1.0</td><td>Unchanged</td><td>Unchanged</td></tr>
+</table>
+<p>Tuned down by <i>n</i> semitones, a sample recorded at 44.1 kHz is read at an effective rate of 44.1 &times; <i>r</i> kHz. A component heard at frequency <i>x</i> then also appears at 44.1 <i>r</i> &minus; <i>x</i>, 44.1 <i>r</i> + <i>x</i> and so on. Example: at &minus;12 semitones the first image of a component heard at 3 kHz lies at 22.05 &minus; 3 = 19.05 kHz; at &minus;24 semitones at 11.025 &minus; 3 = 8.025 kHz, clearly audible.</p>
+<p>The effect depends on the sampling rate. Sounds recorded at 26.04 or 29.76 kHz are always read with a step below 1.0 at their original pitch, so images are present in normal playback. To obtain a smoother result, record at 44.1 kHz, or reduce the images with a pad filter in LPF mode.</p>
+<h2>Range and tuning</h2>
+<ul>
+<li>Total range &minus;72 to +36 semitones (factory OS: &minus;36 to +36).</li>
+<li>Tune is set in semitones and cents. Layer tune, 16 Levels, Q-Link pitch, LFO and portamento are added.</li>
+<li>Very short sounds, such as single-cycle waveforms, are pitched correctly. The factory OS plays sounds below a minimum length at step 1.0.</li>
+</ul>
+<h2>Exact loops</h2>
+<p>Voices are processed in blocks of 32 samples. The factory loop tests the end point once per block, which can add up to 31 steps after the end point on each pass. LA2500 prepares the block at the loop transition so that the last sample of the loop is followed by the first one. Short loops hold their pitch and long loops hold their length.</p>
+<h2>Pitch without change of length</h2>
+<p>Pad tune changes pitch and length together. To change one without the other, use P.Shift or Time Stretch (Chapter 10).</p>
+
+<h1 class="chapter" id="c10"><small>Chapter 10</small>Editing Samples</h1>
+<h2>Trim</h2>
+{{shot:trim|Trim, MODE + Pad 6}}
+<ul>
+<li><span class="lcd">St</span>, <span class="lcd">End</span>: start and end points. Sliders, DATA or number keys.</li>
+<li><span class="key">F3</span> zooms in, <span class="key">SHIFT</span> + <span class="key">F3</span> zooms out. <span class="key">F4</span> held with <span class="key">UP</span>/<span class="key">DOWN</span> changes the vertical scale.</li>
+<li><span class="lcd">Do</span> selects a process, <span class="key">F6</span> executes it: DISCARD, NORMALIZE, EXTRACT, REVERSE ZONE, FIND BEST ST, SILENCE ZONE, DELETE ZONE, TIMESTRETCH, PITCH SHIFT, stereo to mono (L, R, L+R, L&minus;R), PURGE UNUSED.</li>
+</ul>
+<h2>Loop</h2>
+{{shot:loop|Loop page: Trim F1}}
+<table>
+<tr><th>Item</th><th>Function</th></tr>
+<tr><td><span class="lcd">Loop</span></td><td>OFF; On Lp: repeats from <span class="lcd">Lp</span>; On ST: repeats from the start point</td></tr>
+<tr><td><span class="key">F2</span> Mark</td><td>Pads set the loop start and end while the sound plays</td></tr>
+<tr><td><span class="key">F3</span> Z.In</td><td>Shows the junction: the end on the left, the loop start on the right</td></tr>
+<tr><td><span class="key">F4</span> Find Loop</td><td>Searches zero crossings near <span class="lcd">Lp</span> for the closest match; press again for the next one</td></tr>
+<tr><td><span class="key">F6</span> X-Fade</td><td>Blends the end of the loop into its start</td></tr>
+</table>
+<h2>P.Shift</h2>
+{{shot:pshift|P.Shift: Loop page F5}}
+<p>Changes tempo, pitch or both for the loop <span class="lcd">Lp</span> to <span class="lcd">End</span>. Enter the number of bars; <span class="lcd">Loop BPM</span> is calculated from the loop length in 4/4. Set <span class="lcd">New BPM</span> (half to double) and <span class="lcd">Pitch</span> (&plusmn;12 semitones). The length of the result is exact to one sample. <span class="key">F3</span> previews, <span class="key">F5</span> keeps it; the original stays in memory. Loops over 20 seconds require confirmation.</p>
+<h2>Time Stretch</h2>
+{{shot:timestretch|Time Stretch}}
+<p>Time-domain process: blocks of the sound are read, then the read position jumps by one cycle, backward to lengthen and forward to shorten, with a crossfade at the junction.</p>
+<table>
+<tr><th>Field</th><th>Function</th></tr>
+<tr><td>time factor</td><td>New length as a percentage</td></tr>
+<tr><td>stretch mode</td><td>CYCLIC: fixed cycle length, constant artefact frequency. INTELL: the best matching cycle is searched before each block</td></tr>
+<tr><td>Cycle length</td><td>Samples per cycle in CYCLIC mode. <span class="key">F1</span> AutoC estimates it from the sound</td></tr>
+<tr><td>qual</td><td>INTELL: number of positions compared. Higher is slower</td></tr>
+<tr><td>width</td><td>Crossfade length</td></tr>
+</table>
+<h2>Zone Assign</h2>
+{{shot:zones|Zone Assign, TRANSIENT mode: Trim F5}}
+<p>Divides a sound into as many as 64 zones and assigns them to the pads of a new program.</p>
+<ul>
+<li><span class="lcd">PAD</span>: press <span class="key">F6</span>, start the sound with a pad, then press a pad at the start of each zone. Points move to the nearest transient unless <span class="lcd">Sens</span> is OFF. With <span class="lcd">By:EXT MIDI</span>, keys of a MIDI keyboard mark the zones and play them.</li>
+<li><span class="lcd">TRANSIENT</span>: one zone per detected attack. <span class="lcd">Sens</span> sets the threshold. Starts can be moved; <span class="key">F3</span> deletes one.</li>
+<li><span class="lcd">SLICES</span> creates a separate sound per zone. <span class="lcd">PHRASE</span> creates one sound that plays the zones without copying data.</li>
+<li><span class="lcd">Mute</span>: AUTO places the zones in a free mute group, so that each zone ends the previous one.</li>
+<li>In SLICES, each zone keeps audio before and after its limits (default 0.5 s each) for later adjustment. Set <span class="lcd">Zone pre-rec</span> and <span class="lcd">Zone end</span> on the Other page.</li>
+</ul>
+
+<h1 class="chapter" id="c11"><small>Chapter 11</small>Programs</h1>
+<p><span class="key">MODE</span> + Pad 7. <span class="key">F1</span>&ndash;<span class="key">F5</span> select the page; <span class="key">F2</span> and <span class="key">F4</span> alternate between the two envelopes and the two filters. <span class="key">F6</span> All Pads applies each change to every pad of the program by the same amount.</p>
+<h2>Sample</h2>
+{{shot:sample_assign|Sample assignment, four layers}}
+<p>Four layers per pad, each with level, tune and velocity range.</p>
+<h2>Envelopes</h2>
+{{shot:amp_env|Amplitude envelope}}
+<ul>
+<li>ADSR for amplitude (Env1) and filter (Env2), values 0&ndash;99.</li>
+<li><span class="lcd">Template</span>: MPC ENVELOPE (default), FULL ON, PIANO, STRING/VOX and others. With MPC ENVELOPE the pad uses the factory attack/decay envelope, and factory programs play as before.</li>
+<li>The filter envelope has an amount and a destination: filter 1, filter 2 or both. It has no effect at cutoff 100; lower the frequency first.</li>
+<li>Levels are calculated every 32 samples (0.73 ms) with linear interpolation between the values.</li>
+</ul>
+{{shot:filter_env|Filter envelope}}
+<h2>Params</h2>
+{{shot:params|Params}}
+<table>
+<tr><th>Field</th><th>Values</th></tr>
+<tr><td>PLAY</td><td>ONE SHOT; NOTE ON: the sound plays while the pad is held. If the same sound is held on several pads, the release of the newest pad ends the note</td></tr>
+<tr><td>POLY</td><td>MONO, POLY: whether a pad cuts its own previous note</td></tr>
+<tr><td>VOICE</td><td>OFF, MONO, LEGATO (does not restart the envelope on overlapping notes)</td></tr>
+<tr><td>PORTAMENTO</td><td>OFF, 1&ndash;60</td></tr>
+<tr><td>MUTE GRP, MUTE TARGET</td><td>One of 32 groups; up to four target pads</td></tr>
+</table>
+<h2>Filters</h2>
+{{shot:filter1|Filter 1}}
+<p>Two filters per pad. Types: Off, LPF, HP, BP, S2500. Both are digital state-variable filters; high-pass = input &minus; low &minus; <i>q</i> &times; band, then band and low are integrated with the coefficient <i>k</i>.</p>
+<ul>
+<li>Frequency 0&ndash;100 controls <i>k</i> exponentially over two decades. Equal steps give equal musical intervals.</li>
+<li>Resonance reduces the damping <i>q</i> linearly.</li>
+<li>S2500 is a four-pole low-pass (24 dB per octave) with resonance up to the limit of self-oscillation.</li>
+<li><span class="lcd">Atten</span> (filter 1) reduces the level ahead of high resonance settings.</li>
+</ul>
+<h2>LFO</h2>
+{{shot:lfo|LFO}}
+<p>Waveform, rate and delay, with depths for pitch, filter 1, filter 2 and level.</p>
+
+<h1 class="chapter" id="c12"><small>Chapter 12</small>Mixer</h1>
+{{shot:track_mixer|Track Mixer}}
+<table>
+<tr><th>Page</th><th>Function</th></tr>
+<tr><td><span class="key">F1</span> Track</td><td>Level and pan of each track, 16 at a time. Q1/Q2 level, Q3/Q4 pan, <span class="key">F6</span> mute. Level is the track velocity percentage. Track pan is held in RAM only and is not saved</td></tr>
+<tr><td><span class="key">F2</span> Mixer</td><td>Level and pan of each pad</td></tr>
+<tr><td><span class="key">F3</span> Out</td><td>Output assignment</td></tr>
+<tr><td><span class="key">F4</span> FX</td><td>Effect send. The title selects PAD or TRACK. In TRACK each track has PAD (as programmed), OFF, 1 or 2</td></tr>
+<tr><td><span class="key">F5</span> Input</td><td>Input Thru: source, level, output, filters and effect send</td></tr>
+</table>
+{{shot:fx_mixer|Effects Mixer by pad}}
+
+<h1 class="chapter" id="c13"><small>Chapter 13</small>Effects</h1>
+<h2>Send effects FX1, FX2</h2>
+{{shot:fx_list|Effect list}}
+<p>Turn DATA on the type field to open the list; <span class="key">F5</span> selects. <span class="lcd">VAR</span> selects a preset; <span class="key">WINDOW</span> opens all values. The factory effects are in <span class="lcd">MPC FX &gt;</span>.</p>
+<table>
+<tr><th>Effect</th><th>Main parameters</th></tr>
+<tr><td>ASR HALL, 44KHZ REVERB, ROOM REVERB</td><td>Decay, LF decay, diffusion, HF damping, detune, pre-delay</td></tr>
+<tr><td>DUAL DELAYS, 44KHZ DELAYS</td><td>Time L, time R, feedback</td></tr>
+<tr><td>CHORUS, PHASER, FLANGER, ROT.SPEAKER, CHORUS+DDL</td><td>Rate, width or depth, feedback; rotor speeds</td></tr>
+<tr><td>CMP+DIST, DIST+CHORUS, WAH+DIST</td><td>Drive, output, filters</td></tr>
+<tr><td>JUNO CHORUS</td><td>Rate, depth, mix</td></tr>
+<tr><td>VINYL SIM</td><td>Compression, noise, wow/flutter</td></tr>
+<tr><td>ISOLATOR</td><td>Low, mid, high: &minus;60 to +4 dB, crossovers 300 Hz and 3 kHz, 24 dB per octave</td></tr>
+</table>
+{{shot:fx_values|Reverb values}}
+<p>Limits: one reverb at a time; two live effects in total, including the master effects PULTEC, 160 and VINYL SIM.</p>
+<h2>Print Effects</h2>
+{{shot:print_fx|Print Effects: Effects page F4}}
+<p>Calculates an effect into the sound of a pad and frees the live effect. Select effect and pad, <span class="key">F5</span> Play to audition, <span class="key">F6</span> Print. The result includes the decay (<span class="lcd">Tail:AUTO</span> ends below &minus;54 dB) and replaces the sound on the pad; the original stays in memory. Reverbs, tempo delays, drum equalizers, phaser and vinyl simulation are available in addition to the live list.</p>
+<h2>Master effects</h2>
+{{shot:master|Master Effects}}
+<p>Equalizer: PULTEC (low boost and attenuation at one frequency, high boost with bandwidth, high cut) or MPC DEFAULT. Compressor: 160 (RMS detector, soft or hard knee, ratio 1:1 to INF), VINYL SIM or MPC DEFAULT. Settings are stored with the project.</p>
+<h2>Recording through an effect</h2>
+<p>With Input Thru on and routed to FX1 or FX2, a new sample or audio track is recorded with that LA2500 effect. This does not apply to the effects in <span class="lcd">MPC FX &gt;</span> or to the input MAIN OUT.</p>
+
+<h1 class="chapter" id="c14"><small>Chapter 14</small>Load and Save</h1>
+{{shot:load|Load}}
+<ul>
+<li>The list shows folders and files with type and size. <span class="key">F5</span> Open enters a folder; <span class="key">F6</span> on a folder loads all its contents.</li>
+<li>WAV, SND, PGM, SEQ, MID, ALL and PRJ files of the factory OS are supported.</li>
+</ul>
+{{shot:save|Save}}
+<ul>
+<li><span class="lcd">Type</span> selects sample, program, sequence, all sequences and songs, or project. Choose the destination folder in the list; <span class="key">F5</span> NewDir creates one.</li>
+<li>LA2500 data (Q-Link, Effects Mixer by track, master effects) is stored in unused bytes of the <span class="lcd">.ALL</span> file. The factory OS ignores it.</li>
+<li>Envelopes and voice modes are stored in unused bytes of the program. In the factory OS such pads play with the factory envelope.</li>
+</ul>
+<div class="note"><strong>Note.</strong> Do not delete <span class="lcd">LA.BIN</span> or format the working card without copying <span class="lcd">LA.BIN</span> back.</div>
+
+<h1 class="chapter" id="c15"><small>Chapter 15</small>MIDI and Settings</h1>
+<h2>MIDI</h2>
+{{shot:note_assign|Pads to MIDI notes}}
+<p><span class="key">MODE</span> + Pad 9: receive channel and soft thru (<span class="key">F1</span>), synchronization in and out (<span class="key">F2</span>), pad to note assignment (<span class="key">F3</span>). Connections and protocols are those of the factory OS; its MIDI implementation chart applies.</p>
+<h2>Global and Pad</h2>
+{{shot:global|Global}}
+<p>Master level, truncation of durations, tap averaging, one-shot stop and the two footswitches. <span class="key">F2</span> Pad: sensitivity and velocity curve.</p>
+<h2>Other</h2>
+{{shot:other|Other}}
+<p>Zone pre-recording and end, Trim slider sensitivity, mute response, swing type, recording of mixer changes.</p>
+<h2>Auto-Load Settings</h2>
+{{shot:autoload|Auto-Load Settings}}
+<p>Values set at every power-on: swing, note value, input monitor, input, recording rate, bits and pitch.</p>
+
+<h1 class="chapter" id="c16"><small>Chapter 16</small>Specifications</h1>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Version</td><td>LA2500 v2.0; OS identification 2.0, 18-DEC-2026 02:20</td></tr>
+<tr><td>Required input file</td><td>MPC2500 OS 1.24, 784,916 bytes</td></tr>
+<tr><td>Flash area written</td><td>0x010000&ndash;0x0EFFFF (OS area). Boot block 0x000000&ndash;0x00FFFF unchanged</td></tr>
+<tr><td>Sequencer resolution</td><td>96 ticks per quarter note</td></tr>
+<tr><td>Tracks per sequence</td><td>64</td></tr>
+<tr><td>Swing</td><td>50&ndash;75 %, four types</td></tr>
+<tr><td>Sampling</td><td>44.1 kHz, 16 bits; conversion to 7.00&ndash;44.10 kHz and 4, 8, 12, 16 bits</td></tr>
+<tr><td>Pitch range</td><td>&minus;72 to +36 semitones, drop-sample</td></tr>
+<tr><td>Voice parameters</td><td>2 ADSR envelopes, 2 filters, LFO, portamento</td></tr>
+<tr><td>Live effects</td><td>2 sends, master equalizer and compressor</td></tr>
+</table>
+<h2>Checksums (SHA-256)</h2>
+<table>
+<tr><th>File</th><th>SHA-256</th></tr>
+<tr><td>Factory MPC2500.BIN</td><td class="sha">6a09b1801f4c38c2f710028126b70290e907980aea35b18c6e66459004d089b5</td></tr>
+<tr><td>LA2500 MPC2500.BIN</td><td class="sha">ad1f12c02b2ad9bc9254e65385b147e6601bd0724f2d659825b3e6114ce205d5</td></tr>
+<tr><td>LA2500 LA.BIN</td><td class="sha">ca2bcaf8a2e8b236eff54d642682ea84d87523bbd9ff1e6e23491ffab2374ea7</td></tr>
+</table>
+<h2>Contact</h2>
+<p>Lanny C (LA), doctorbnetwork@gmail.com. Please state the version, the steps and the card format in error reports.</p>
+<p>Akai and MPC are trademarks of their owner. Names of other machines and effects identify settings as displayed. This project is not affiliated with or endorsed by Akai Professional.</p>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA2500 Quick Start</title>
+<style>
+  :root {
+    --text: "New Century Schoolbook", "Century Schoolbook", "Century Schoolbook L", "TeX Gyre Schola", Georgia, serif;
+    --head: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    --model: "Bookman Old Style", "Bookman", "URW Bookman", "URW Bookman L", "TeX Gyre Bonum", Georgia, serif;
+    --ink: #111;
+    --rule: #222;
+    --tint: #f3f3f0;
+  }
+  html { background: #fff; color: var(--ink); }
+  body { font-family: var(--text); font-size: 10.8pt; line-height: 1.42; max-width: 7.2in; margin: 0 auto; padding: 0.3in 0.4in 0.6in; }
+  h1, h2 { font-family: var(--head); font-weight: 700; line-height: 1.2; }
+  .top { text-align: center; border-bottom: 3px solid var(--rule); padding-bottom: 0.12in; margin-bottom: 0.2in; }
+  .top .line { font-family: var(--head); font-weight: 700; font-size: 11pt; letter-spacing: 0.3em; }
+  .top .model { font-family: var(--model); font-weight: 700; font-size: 34pt; margin: 0.04in 0; }
+  .top .book { font-family: var(--head); font-weight: 700; font-size: 15pt; }
+  h2 { font-size: 13.5pt; margin: 0.22in 0 0.06in; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  ol, ul { margin: 0 0 0.1in 0.2in; padding-left: 0.15in; }
+  li { margin-bottom: 0.05in; }
+  p { margin: 0 0 0.08in; }
+  .key { font-family: var(--head); font-weight: 700; font-size: 9.5pt; white-space: nowrap; }
+  .lcd { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 10pt; background: var(--tint); padding: 0 3px; }
+  pre { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 10pt; background: var(--tint); padding: 8px 12px; margin: 0.04in 0 0.12in; }
+  .note { border-left: 4px solid var(--rule); background: var(--tint); padding: 0.06in 0.12in; margin: 0.1in 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0.04in 0 0.12in; font-size: 10.5pt; }
+  th, td { border: 1px solid #999; padding: 3px 8px; text-align: left; vertical-align: top; }
+  th { font-family: var(--head); font-size: 9.5pt; white-space: nowrap; background: var(--tint); width: 1%; }
+  @page { size: letter; margin: 0.5in 0.5in 0.6in; @bottom-center { content: counter(page); font-family: Helvetica, Arial, sans-serif; font-size: 9pt; color: #555; } }
+  @media print { body { max-width: none; padding: 0; } }
+  .warn { border-left-color: #a8321f; }
+  figure { margin: 0.06in 0 0.12in; text-align: center; break-inside: avoid; }
+  figure img { width: 320px; }
+  figcaption { font-size: 9pt; color: #555; }
+  h2 { break-after: avoid; } tr, .note { break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="line">AKAI MPC2500</div>
+  <div class="model">LA2500 v2.0</div>
+  <div class="book">Quick Start: Installation</div>
+</div>
+<p>LA2500 is an alternative operating system for the MPC2500. It consists of two files: <span class="lcd">MPC2500.BIN</span>, installed once in flash memory, and <span class="lcd">LA.BIN</span>, read from the CF card at every power-on.</p>
+<div class="note warn"><strong>Disclaimer.</strong> Third-party software, not made or supported by Akai Professional. Writing flash memory always carries a risk; in the worst case the unit does not start and needs service. No warranty, no liability. Installation is entirely at your own risk.</div>
+<h2>Try It First: Emulator</h2>
+<p>Suggestion: test LA2500 in the <strong>MPC2500 Emulator</strong> before installing it on hardware. It is an independent, free, experimental project for macOS and Linux and includes no firmware; use the two files from step 2 below.</p>
+<p><a href="https://github.com/keebz/mpc2500-emulator">github.com/keebz/mpc2500-emulator</a></p>
+<h2>Requirements</h2>
+<ul>
+  <li>Akai MPC2500, 16 MB or expanded memory.</li>
+  <li>Factory OS 1.24 file <span class="lcd">MPC2500.BIN</span>, 784,916 bytes (Akai Professional).</li>
+  <li><span class="lcd">LA2500-OS-Patcher.html</span> (release page) and a current web browser.</li>
+  <li>Recovery card: CF, 2 GB or less, FAT16. Working card: CF, FAT16 or FAT32.</li>
+</ul>
+<h2>1. Back Up and Make the Recovery Card</h2>
+<ol>
+  <li>Save all sequences, programs and samples in memory. Copy your cards to a computer.</li>
+  <li>Copy the <strong>factory</strong> <span class="lcd">MPC2500.BIN</span> to the root of the recovery card.</li>
+  <li>Test: insert it, hold <span class="key">WINDOW</span>, switch on. The screen below must appear. Switch off without pressing <span class="lcd">DO IT</span>.</li>
+</ol>
+{{shot:boot_update|Recovery card accepted}}
+<p>If this screen does not appear, do not install.</p>
+<h2>2. Make the LA2500 Files</h2>
+<ol>
+  <li>Open <span class="lcd">LA2500-OS-Patcher.html</span>. Drop the factory <span class="lcd">MPC2500.BIN</span> on the page. Nothing is uploaded.</li>
+  <li>Save <span class="lcd">MPC2500.BIN</span> (794,932 bytes) and <span class="lcd">LA.BIN</span> (304,128 bytes).</li>
+</ol>
+<div class="note warn"><strong>Do not rename the .BIN files.</strong> The unit accepts only <span class="lcd">MPC2500.BIN</span> and <span class="lcd">LA.BIN</span>. If the browser saved <span class="lcd">MPC2500 (1).BIN</span>, restore the exact name. The factory file has the same name: keep it in a separate folder.</div>
+<h2>3. Install</h2>
+<ol>
+  <li>Copy both files to the <strong>root</strong> of the working card. Insert it and switch on.</li>
+  <li><span class="key">MODE</span> + Pad 2. Turn DATA until <span class="lcd">File:</span> shows <span class="lcd">MPC2500</span>, 776KB.</li>
+  <li><span class="key">F6</span> DO IT, then <span class="key">F5</span> DO IT.</li>
+  <li>Do not switch off until <span class="lcd">Completed</span> appears. Then switch off and on.</li>
+</ol>
+{{shot:os_update|Confirm with F5}}
+<h2>4. Check</h2>
+<p>Start screen: <span class="lcd">Version 2.0 (12/18/26 02:20)</span>. <span class="key">MODE</span> + Pad 1 opens <span class="lcd">Q-Link Assign</span>. If it does not, <span class="lcd">LA.BIN</span> is missing from the card root. <strong>Leave <span class="lcd">LA.BIN</span> on the card</strong> and copy it to every card you use.</p>
+<h2>Recovery and Return to the Factory OS</h2>
+<ol>
+  <li>Insert the recovery card. Hold <span class="key">WINDOW</span> and switch on.</li>
+  <li><span class="key">F6</span> DO IT. Wait until the unit restarts.</li>
+</ol>
+<table>
+<tr><th>Message</th><td><strong>Action</strong></td></tr>
+<tr><th>Wrong card !!</th><td>Use a FAT16 card of 2 GB or less.</td></tr>
+<tr><th>OS file not found !!</th><td>Put <span class="lcd">MPC2500.BIN</span> in the root, exact name.</td></tr>
+<tr><th>Updater appears by itself</th><td>The last write was interrupted. Insert the recovery card, switch off and on, <span class="key">F6</span>.</td></tr>
+</table>
+<h2>First Steps</h2>
+<table>
+<tr><th>Load a kit</th><td><span class="key">MODE</span> + Pad 2, select a folder, <span class="key">F6</span>, <span class="key">F5</span>. Then <span class="key">MODE</span> + Pad 7, select the program.</td></tr>
+<tr><th>Record</th><td>Hold <span class="key">REC</span>, press <span class="key">PLAY START</span>. Two bars, one bar count-in.</td></tr>
+<tr><th>Swing</th><td>Main page <span class="key">F1</span>. Type: <span class="key">MODE</span> + Pad 10, <span class="key">F5</span>.</td></tr>
+<tr><th>Sample</th><td><span class="key">MODE</span> + Pad 5. Rate, bits and pitch on the page, options with <span class="key">WINDOW</span>.</td></tr>
+<tr><th>Zones</th><td><span class="key">MODE</span> + Pad 6, <span class="key">F5</span>.</td></tr>
+<tr><th>Effects</th><td><span class="key">MODE</span> + Pad 12.</td></tr>
+</table>
+<p>Full reference: LA2500 Operator&rsquo;s Manual. Contact: doctorbnetwork@gmail.com</p>
+</body>
+</html>

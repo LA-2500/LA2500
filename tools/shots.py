@@ -13,8 +13,8 @@ record=o2/d_rec rec_options=o5/c_opt audio_track=o2/d_at convert=o2/d_conv2 conv
 trim=o3/d_trim loop=o3/d_loopon mark=o3/d_mark pshift=o4/b_p3 pshift_caution=o4/b_p1 zones=o4/a_z1 zones_make=o4/a_z2 zones_pad=o3/e_zone timestretch=o3/e_ts
 track_mixer=o3/a_tmix pad_mixer=o2/f_pmix fx_mixer=o4/g_fxm input_thru=o3/i_thru levels=o3/h_lev qlink=o3/g_qb
 effects=o1/d_p12 fx1=o4/c_f1 fx_list=o3/f_list2 fx_list2=o4/d_l1 fx_values=o4/c_f3 vinyl=o4/d_l3 chorus=o4/g_g2 print_fx=o4/f_e1 printed=o4/f_e3 master=o3/h_mast
-load=o3/i_load load_folder=k/k_b save=o4/g_sv midi=o1/c_p9 sync=o3/i_sync note_assign=o3/i_note pad_sens=o3/i_pad global=o1/c_p10 other=o2/f_other autoload=o2/f_sett
-title=o3/j_t3 os_update=inst/c4_b os_done=inst/c4_d os_select=inst/c4_a boot_update=inst/bu_a'''
+load=o3/i_load load_folder=k/k_b delete_rename=z/r_dr delete_caution=z/r_dc save=o4/g_sv midi=o1/c_p9 sync=o3/i_sync note_assign=o3/i_note pad_sens=o3/i_pad global=o1/c_p10 other=o2/f_other autoload=o2/f_sett
+title=y/r_t7 os_update=inst/c4_b os_done=inst/c4_d os_select=inst/c4_a boot_update=inst/bu_a'''
 
 
 def frame(p, s=3, b=12):

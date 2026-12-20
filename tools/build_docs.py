@@ -8,14 +8,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EDGE = "/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
-T60 = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12]
 SP = [50, 54, 58, 63, 67, 71]
 
 
 def swing(kind, s, g):
-    if kind == 'MPC3000': return ((s - 50) * g + 25) // 50
+    if kind in ('MPC3000', 'MPC60'): return ((s - 50) * g + 25) // 50
     if kind == 'MPC2000': return (s - 50) * g // 50
-    if kind == 'MPC60': return (T60[s - 50] * g + 12) // 24
     return 2 * next((k for k, v in enumerate(SP) if v >= s), 5) * g // 24
 
 
@@ -55,7 +53,7 @@ def pdf(h, p):
 def main():
     import pypdfium2
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    for src, name in ((ROOT / 'docs/quickstart.html', 'LA2500-Quick-Start'), (ROOT / 'docs/manual/manual.html', 'LA2500-Manual-v2.0')):
+    for src, name in ((ROOT / 'docs/quickstart.html', 'LA2500-Quick-Start'), (ROOT / 'docs/manual/manual.html', 'LA2500-Manual-v2.1')):
         h, p, pages = out / (name + '.html'), out / (name + '.pdf'), {}
         for _ in range(2):
             t, ch = build(src, pages); h.write_text(t, encoding='utf-8'); pdf(h, p)

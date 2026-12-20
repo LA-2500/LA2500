@@ -10,9 +10,9 @@ Alternative operating system for the **Akai MPC2500**, replacing the factory OS.
 
 | | |
 |---|---|
-| **[⬇ OS Patcher v2.0 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
+| **[⬇ OS Patcher v2.1 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/LA2500-Quick-Start.pdf)** | Backup, installation, recovery, 2 pages |
-| **[⬇ Operator's Manual v2.0 (PDF)](../../releases/latest/download/LA2500-Manual-v2.0.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.1 (PDF)](../../releases/latest/download/LA2500-Manual-v2.1.pdf)** | Full reference |
 
 No Akai firmware is distributed here. The factory file `MPC2500.BIN` (OS 1.24, 784,916 bytes) is required.
 
@@ -49,7 +49,7 @@ The risk is lower, not zero. The disclaimer applies.
 | | |
 |---|---|
 | Sequencer | 96 PPQN, 64 tracks; Grid Edit, Step Edit, Song Mode; sequence length with event duplication |
-| Swing | 50–75 % on 1/8, 1/16 and 1/32; four algorithms with different tick rounding; swing-aware step selection; applied in recording, Note Repeat, step keys, existing notes and Grid Edit |
+| Swing | 50–75 % on 1/8, 1/16 and 1/32; four types: MPC3000 and MPC60 (nearest tick, swing-aware step selection), MPC2000 (rounds down), SP-1200 (six positions); applied in recording, Note Repeat, step keys, existing notes and Grid Edit |
 | Sampling | 44.1 kHz converters; conversion to 80 rates from 7.00 to 44.10 kHz and 4, 8, 12 or 16 bits; windowed-sinc anti-aliasing filter at 0.45 × target rate, switchable; normalize before quantisation; input pitch 0 to +24 semitones |
 | Pitch engine | Drop-sample (no interpolation); −72 to +36 semitones; sample-exact loops |
 | Audio Track | Takes in time with the sequence, 1, 2 or 4 passes, placed on a pad with its note |
@@ -57,6 +57,7 @@ The risk is lower, not zero. The disclaimer applies.
 | Programs | Four layers; ADSR for amplitude and filter; two filters including a four-pole low-pass; LFO; mono, legato, portamento |
 | Effects | Two sends: reverbs, delays, modulation, distortion, vinyl simulation, isolator, plus the factory effects; master EQ and compressor; effects printed to pads; recording through an effect |
 | Control | Q-Link assignment to pads or tracks; number entry on all pages; transport from every page |
+| Files | Load and Save with folders; Delete / Rename page for files and folders |
 | Memory | 16 MB or expanded |
 
 Swing tables, signal path and pitch engine are documented in the manual, chapters 5, 8 and 9.
@@ -127,13 +128,13 @@ Swing tables, signal path and pitch engine are documented in the manual, chapter
 <tr>
 <td align="center"><img src="docs/img/load.png" width="260" alt="Load"><br><sub>Load</sub></td>
 <td align="center"><img src="docs/img/save.png" width="260" alt="Save"><br><sub>Save</sub></td>
-<td align="center"><img src="docs/img/autoload.png" width="260" alt="Auto-Load Settings"><br><sub>Auto-Load Settings</sub></td>
+<td align="center"><img src="docs/img/delete_rename.png" width="260" alt="Delete / Rename"><br><sub>Delete / Rename</sub></td>
 </tr>
 </table>
 
 ## Verification status
 
-Development testing was done mainly in emulation. Not yet confirmed on hardware: digital input over long sessions, CPU load with many voices and effects. Not yet tested with a complete save and reload: Q-Link, track effect and master effect data in `.ALL` files. Keep copies of important projects.
+Development testing was done mainly in emulation. Not yet confirmed on hardware: the Delete / Rename page (new in v2.1), digital input over long sessions, CPU load with many voices and effects. Not yet tested with a complete save and reload: Q-Link, track effect and master effect data in `.ALL` files. Keep copies of important projects.
 
 ## Repository
 
@@ -144,7 +145,7 @@ Development testing was done mainly in emulation. Not yet confirmed on hardware:
 | `docs/manual/manual.html`, `docs/quickstart.html`, `tools/build_docs.py` | Manual and Quick Start sources, PDF build |
 | `docs/img`, `tools/shots.py` | Screens |
 
-SHA-256 of the output files: `MPC2500.BIN` `ad1f12c02b2ad9bc9254e65385b147e6601bd0724f2d659825b3e6114ce205d5`, `LA.BIN` `ca2bcaf8a2e8b236eff54d642682ea84d87523bbd9ff1e6e23491ffab2374ea7`.
+SHA-256 of the output files: `MPC2500.BIN` `0dec38ea621af1f65e7b7b3c639ac2bbd1f9186ca8db0e61789df52ec108f4fe`, `LA.BIN` `e09fbf1cca58dd400aea1fa34d5a39f4478efcf401ec86401fedfd5d31e6da95`.
 
 ## Contact
 

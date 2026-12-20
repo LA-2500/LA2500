@@ -10,9 +10,9 @@ Alternative operating system for the **Akai MPC2500**, replacing the factory OS.
 
 | | |
 |---|---|
-| **[⬇ OS Patcher v2.1 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
+| **[⬇ OS Patcher v2.2 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/LA2500-Quick-Start.pdf)** | Backup, installation, recovery, 2 pages |
-| **[⬇ Operator's Manual v2.1 (PDF)](../../releases/latest/download/LA2500-Manual-v2.1.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.2 (PDF)](../../releases/latest/download/LA2500-Manual-v2.2.pdf)** | Full reference |
 
 No Akai firmware is distributed here. The factory file `MPC2500.BIN` (OS 1.24, 784,916 bytes) is required.
 
@@ -49,7 +49,7 @@ The risk is lower, not zero. The disclaimer applies.
 | | |
 |---|---|
 | Sequencer | 96 PPQN, 64 tracks; Grid Edit, Step Edit, Song Mode; sequence length with event duplication |
-| Swing | 50–75 % on 1/8, 1/16 and 1/32; four types: MPC3000 and MPC60 (nearest tick, swing-aware step selection), MPC2000 (rounds down), SP-1200 (six positions); applied in recording, Note Repeat, step keys, existing notes and Grid Edit |
+| Swing | 50–75 % on 1/8, 1/16 and 1/32; four types: MPC3000 (nearest tick, swing-aware step selection), MPC60 (delay table measured from grooves), MPC2000 (rounds down), SP-1200 (six positions); applied in recording, Note Repeat, step keys, existing notes and Grid Edit |
 | Sampling | 44.1 kHz converters; conversion to 80 rates from 7.00 to 44.10 kHz and 4, 8, 12 or 16 bits; windowed-sinc anti-aliasing filter at 0.45 × target rate, switchable; normalize before quantisation; input pitch 0 to +24 semitones |
 | Pitch engine | Drop-sample (no interpolation); −72 to +36 semitones; sample-exact loops |
 | Audio Track | Takes in time with the sequence, 1, 2 or 4 passes, placed on a pad with its note |
@@ -145,7 +145,7 @@ Development testing was done mainly in emulation. Not yet confirmed on hardware:
 | `docs/manual/manual.html`, `docs/quickstart.html`, `tools/build_docs.py` | Manual and Quick Start sources, PDF build |
 | `docs/img`, `tools/shots.py` | Screens |
 
-SHA-256 of the output files: `MPC2500.BIN` `0dec38ea621af1f65e7b7b3c639ac2bbd1f9186ca8db0e61789df52ec108f4fe`, `LA.BIN` `e09fbf1cca58dd400aea1fa34d5a39f4478efcf401ec86401fedfd5d31e6da95`.
+SHA-256 of the output files: `MPC2500.BIN` `4a9befae0e0cf91e2c36bb45b109ed667b0018f8de0e9140361c4697b1324b3f`, `LA.BIN` `b56a8c84214da7f5b4013d4092f244b1004fc1cf84aa7ab4bccbef3642ea1120`.
 
 ## Contact
 

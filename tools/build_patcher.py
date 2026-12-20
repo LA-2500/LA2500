@@ -12,7 +12,7 @@ no such run of factory code. The page checks SHA-256-verified CRC-32 values of i
 import base64, hashlib, json, os, sys, zlib
 
 MIN = 8
-VERSION = '2.1'
+VERSION = '2.2'
 FACTORY_SHA256 = '6a09b1801f4c38c2f710028126b70290e907980aea35b18c6e66459004d089b5'
 HERE = os.path.dirname(os.path.abspath(__file__))
 

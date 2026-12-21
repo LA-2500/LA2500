@@ -10,9 +10,9 @@ Alternative operating system for the **Akai MPC2500**, replacing the factory OS.
 
 | | |
 |---|---|
-| **[⬇ OS Patcher v2.2 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
+| **[⬇ OS Patcher v2.3 (HTML)](../../releases/latest/download/LA2500-OS-Patcher.html)** | Makes the two OS files from the factory OS 1.24 file, in the browser |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/LA2500-Quick-Start.pdf)** | Backup, installation, recovery, 2 pages |
-| **[⬇ Operator's Manual v2.2 (PDF)](../../releases/latest/download/LA2500-Manual-v2.2.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.3 (PDF)](../../releases/latest/download/LA2500-Manual-v2.3.pdf)** | Full reference |
 
 No Akai firmware is distributed here. The factory file `MPC2500.BIN` (OS 1.24, 784,916 bytes) is required.
 
@@ -134,7 +134,7 @@ Swing tables, signal path and pitch engine are documented in the manual, chapter
 
 ## Verification status
 
-Development testing was done mainly in emulation. Not yet confirmed on hardware: the Delete / Rename page (new in v2.1), digital input over long sessions, CPU load with many voices and effects. Not yet tested with a complete save and reload: Q-Link, track effect and master effect data in `.ALL` files. Keep copies of important projects.
+Development testing was done mainly in emulation. Not yet confirmed on hardware: VINYL SIM as a master effect (changed in v2.3), the Delete / Rename page (new in v2.1), digital input over long sessions, CPU load with many voices and effects. Not yet tested with a complete save and reload: Q-Link, track effect and master effect data in `.ALL` files. Keep copies of important projects.
 
 ## Repository
 
@@ -145,7 +145,7 @@ Development testing was done mainly in emulation. Not yet confirmed on hardware:
 | `docs/manual/manual.html`, `docs/quickstart.html`, `tools/build_docs.py` | Manual and Quick Start sources, PDF build |
 | `docs/img`, `tools/shots.py` | Screens |
 
-SHA-256 of the output files: `MPC2500.BIN` `4a9befae0e0cf91e2c36bb45b109ed667b0018f8de0e9140361c4697b1324b3f`, `LA.BIN` `b56a8c84214da7f5b4013d4092f244b1004fc1cf84aa7ab4bccbef3642ea1120`.
+SHA-256 of the output files: `MPC2500.BIN` `6ce425ca50927264996557eca9005d18e426ecc5f89d35a183b2dcc713481d5f`, `LA.BIN` `d29c3a8a50cef91a703d545552b33228a8811e99ae823f7c477b7c700ff6bbd0`.
 
 ## Contact
 

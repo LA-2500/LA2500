@@ -12,13 +12,13 @@
 <section class="title">
   <div class="line">MUSIC PRODUCTION CENTER</div><div class="rule"></div>
   <div class="model">LA2500</div>
-  <div class="ver">OS Version 2.2 &middot; for the Akai MPC2500</div>
+  <div class="ver">OS Version 2.3 &middot; for the Akai MPC2500</div>
   <div class="book">Operator&rsquo;s Manual</div>
 </section>
 <section class="toc page-break"><h2>Contents</h2>@@TOC@@</section>
 
 <h1 class="chapter" id="c1"><small>Chapter 1</small>Introduction</h1>
-<p>LA2500 is an alternative operating system for the Akai MPC2500. It replaces the factory OS in flash memory and adds a second file, <span class="lcd">LA.BIN</span>, which is read from the CompactFlash card at power-on. This manual describes LA2500 v2.2. Functions that are identical to the factory OS are covered briefly; the factory manual remains valid for them.</p>
+<p>LA2500 is an alternative operating system for the Akai MPC2500. It replaces the factory OS in flash memory and adds a second file, <span class="lcd">LA.BIN</span>, which is read from the CompactFlash card at power-on. This manual describes LA2500 v2.3. Functions that are identical to the factory OS are covered briefly; the factory manual remains valid for them.</p>
 <div class="note warn"><strong>Disclaimer.</strong> LA2500 is third-party software. It is not made, tested, approved or supported by Akai Professional, and installing it may affect warranty or service entitlement. It is supplied as is, without warranty of any kind, express or implied. Writing flash memory always carries a risk: a power failure, a defective card or a hardware fault during the write can leave the unit without a working OS. The recovery procedure in Chapter 2 relies on an intact boot block and a working card slot; it cannot repair a hardware fault. You install and use LA2500 entirely at your own risk. The authors accept no liability for damage to equipment, loss of data or any other loss. If you do not accept these terms, do not install it.</div>
 <h2>Design decision: a modified OS</h2>
 <p>LA2500 is built on the factory OS 1.24 image instead of being written from scratch. The reasons are stability and a lower risk of an unusable unit: hardware access, timing and file handling remain in code that has been in use since 2008, and the factory recovery path stays intact.</p>
@@ -36,7 +36,7 @@
 <table>
 <tr><th>File</th><th class="n">Size (bytes)</th><th>Location</th><th>Contents</th></tr>
 <tr><td><span class="lcd">MPC2500.BIN</span></td><td class="n">794,932</td><td>Flash memory (installed once)</td><td>OS, Main page, swing, filter, pitch engine</td></tr>
-<tr><td><span class="lcd">LA.BIN</span></td><td class="n">307,712</td><td>Root of the CF card, at every power-on</td><td>Remaining pages, editors, effects</td></tr>
+<tr><td><span class="lcd">LA.BIN</span></td><td class="n">305,664</td><td>Root of the CF card, at every power-on</td><td>Remaining pages, editors, effects</td></tr>
 </table>
 <p>Two files are necessary because the OS area has 122,556 bytes free and the added code needs more. The two files of one release belong together; <span class="lcd">LA.BIN</span> of another version is ignored. Without a matching <span class="lcd">LA.BIN</span> the unit starts and works, but most LA2500 pages are replaced by the factory pages and no message is shown.</p>
 <h2>Verification status</h2>
@@ -103,7 +103,7 @@
 <p>Alternative: with both files on a FAT16 card, hold <span class="key">WINDOW</span> at power-on and press <span class="key">F6</span>.</p>
 <h2>Step 5: Check</h2>
 <ol>
-<li>The start screen shows <span class="lcd">Version 2.2 (12/20/26 19:20)</span>.</li>
+<li>The start screen shows <span class="lcd">Version 2.3 (12/21/26 02:58)</span>.</li>
 <li>Press <span class="key">MODE</span> + Pad 1. The <span class="lcd">Q-Link Assign</span> page confirms that <span class="lcd">LA.BIN</span> was loaded.</li>
 </ol>
 {{shot:title|Start screen}}
@@ -463,7 +463,7 @@
 <p>Calculates an effect into the sound of a pad and frees the live effect. Select effect and pad, <span class="key">F5</span> Play to audition, <span class="key">F6</span> Print. The result includes the decay (<span class="lcd">Tail:AUTO</span> ends below &minus;54 dB) and replaces the sound on the pad; the original stays in memory. Reverbs, tempo delays, drum equalizers, phaser and vinyl simulation are available in addition to the live list.</p>
 <h2>Master effects</h2>
 {{shot:master|Master Effects}}
-<p>Equalizer: PULTEC (low boost and attenuation at one frequency, high boost with bandwidth, high cut) or MPC DEFAULT. Compressor: 160 (RMS detector, soft or hard knee, ratio 1:1 to INF), VINYL SIM or MPC DEFAULT. Settings are stored with the project.</p>
+<p>Equalizer: PULTEC (low boost and attenuation at one frequency, high boost with bandwidth, high cut) or MPC DEFAULT. Compressor: 160 (RMS detector, soft or hard knee, ratio 1:1 to INF), VINYL SIM or MPC DEFAULT. VINYL SIM is the effect of the sends applied to the whole mix, with the same controls (Comp, Noise, Wow/Flut, 0&ndash;127) and its own values; the equalizer stays off while it is on. Settings are stored with the project.</p>
 <h2>Recording through an effect</h2>
 <p>With Input Thru on and routed to FX1 or FX2, a new sample or audio track is recorded with that LA2500 effect. This does not apply to the effects in <span class="lcd">MPC FX &gt;</span> or to the input MAIN OUT.</p>
 
@@ -510,7 +510,7 @@
 <h1 class="chapter" id="c16"><small>Chapter 16</small>Specifications</h1>
 <table>
 <tr><th>Item</th><th>Value</th></tr>
-<tr><td>Version</td><td>LA2500 v2.2; OS identification 2.2, 20-DEC-2026 19:20</td></tr>
+<tr><td>Version</td><td>LA2500 v2.3; OS identification 2.3, 21-DEC-2026 02:58</td></tr>
 <tr><td>Required input file</td><td>MPC2500 OS 1.24, 784,916 bytes</td></tr>
 <tr><td>Flash area written</td><td>0x010000&ndash;0x0EFFFF (OS area). Boot block 0x000000&ndash;0x00FFFF unchanged</td></tr>
 <tr><td>Sequencer resolution</td><td>96 ticks per quarter note</td></tr>
@@ -525,8 +525,8 @@
 <table>
 <tr><th>File</th><th>SHA-256</th></tr>
 <tr><td>Factory MPC2500.BIN</td><td class="sha">6a09b1801f4c38c2f710028126b70290e907980aea35b18c6e66459004d089b5</td></tr>
-<tr><td>LA2500 MPC2500.BIN</td><td class="sha">4a9befae0e0cf91e2c36bb45b109ed667b0018f8de0e9140361c4697b1324b3f</td></tr>
-<tr><td>LA2500 LA.BIN</td><td class="sha">b56a8c84214da7f5b4013d4092f244b1004fc1cf84aa7ab4bccbef3642ea1120</td></tr>
+<tr><td>LA2500 MPC2500.BIN</td><td class="sha">6ce425ca50927264996557eca9005d18e426ecc5f89d35a183b2dcc713481d5f</td></tr>
+<tr><td>LA2500 LA.BIN</td><td class="sha">d29c3a8a50cef91a703d545552b33228a8811e99ae823f7c477b7c700ff6bbd0</td></tr>
 </table>
 <h2>Contact</h2>
 <p>Lanny C (LA), doctorbnetwork@gmail.com. Please state the version, the steps and the card format in error reports.</p>
